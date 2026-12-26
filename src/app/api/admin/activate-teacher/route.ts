@@ -1,72 +1,91 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
-export async function POST(request: Request) {
-  try {
-    const { email, password, teacherId } = await request.json()
+function generatePassword(length = 10) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'
+  let pwd = ''
+  for (let i = 0; i < length; i++) {
+    pwd += chars.charAt(Math.floor(Math.random() * chars.length))
+  }
+  return pwd
+}
 
-    if (!email || !password || !teacherId) {
-      return NextResponse.json({ error: 'Відсутні обов’язкові поля' }, { status: 400 })
+export async function POST(req: Request) {
+  try {
+    const { id, email, full_name } = await req.json()
+
+    if (!id || !email) {
+      return NextResponse.json(
+        { error: 'Не вистачає id або email викладача' },
+        { status: 400 }
+      )
     }
 
-    // Створюємо серверний клієнт з підвищеними правами (Service Role)
     const supabaseAdmin = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!,
       {
         auth: {
-          persistSession: false,
           autoRefreshToken: false,
-        }
+          persistSession: false,
+        },
       }
     )
 
-    // 1. Перевіряємо, чи існує вже користувач в Auth
-    const { data: existingUsers, error: listError } = await supabaseAdmin.auth.admin.listUsers()
-    const existingUser = existingUsers?.users?.find(u => u.email === email)
+    const generatedPassword = generatePassword(10)
 
-    let userId = existingUser?.id
-
-    if (!userId) {
-      // 2. Якщо немає — створюємо нового з підтвердженим email та заданим паролем
-      const { data: createData, error: createError } = await supabaseAdmin.auth.admin.createUser({
+    // 1. Створюємо користувача в Supabase Auth (вже підтвердженого)
+    const { data: created, error: createError } =
+      await supabaseAdmin.auth.admin.createUser({
         email,
-        password,
+        password: generatedPassword,
         email_confirm: true,
+        user_metadata: {
+          full_name: full_name || '',
+          role: 'volunteer',
+        },
       })
 
-      if (createError) {
+    let alreadyExists = false
+    if (createError) {
+      if (
+        createError.message.toLowerCase().includes('already') ||
+        createError.message.toLowerCase().includes('registered')
+      ) {
+        alreadyExists = true
+      } else {
         return NextResponse.json({ error: createError.message }, { status: 400 })
       }
-      userId = createData.user.id
-    } else {
-      // 3. Якщо існує — оновлюємо йому пароль на щойно згенерований
-      const { error: updateAuthError } = await supabaseAdmin.auth.admin.updateUserById(userId, {
-        password,
-        email_confirm: true,
-      })
-
-      if (updateAuthError) {
-        return NextResponse.json({ error: updateAuthError.message }, { status: 400 })
-      }
     }
 
-    // 4. Оновлюємо таблицю волонтерів, прив'язуючи user_id, статус та пароль
-    const { error: dbError } = await supabaseAdmin
+    // 2. Оновлюємо статус на active_cabinet і зберігаємо пароль у таблицю
+    const updateData: Record<string, any> = {
+      status: 'active_cabinet',
+    }
+    if (!alreadyExists) {
+      updateData.generated_password = generatedPassword
+    }
+
+    const { error: updateError } = await supabaseAdmin
       .from('volunteer_applications')
-      .update({
-        user_id: userId,
-        status: 'active_cabinet',
-        temp_password: password
-      })
-      .eq('id', teacherId)
+      .update(updateData)
+      .eq('id', id)
 
-    if (dbError) {
-      return NextResponse.json({ error: dbError.message }, { status: 400 })
+    if (updateError) {
+      return NextResponse.json({ error: updateError.message }, { status: 400 })
     }
 
-    return NextResponse.json({ success: true, userId })
+    return NextResponse.json({
+      success: true,
+      alreadyExists,
+      email,
+      password: alreadyExists ? null : generatedPassword,
+      userId: created?.user?.id || null,
+    })
   } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Помилка сервера' }, { status: 500 })
+    return NextResponse.json(
+      { error: err?.message || 'Помилка сервера' },
+      { status: 500 }
+    )
   }
 }

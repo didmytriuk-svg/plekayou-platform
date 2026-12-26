@@ -9,31 +9,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: "#f0f7ff",
-          100: "#e0effe",
-          500: "#0066ff",
-          600: "#0052cc",
-          700: "#003d99",
+        pleka: {
+          primary: "#53A6D8",    // основний синій з гайду
+          soft: "#BDE5FF",       // м'який блакитний фон
+          tint: "#F2F9FF",       // світлий блакитний для карток
+          dark: "#353535",       // основний текст (замість #000000)
+          muted: "#667085",      // другорядний текст
         },
-        editorial: {
-          bg: "#f8fafc",
-          card: "#ffffff",
-          text: "#0f172a",
-          muted: "#64748b",
-        }
       },
-      borderRadius: {
-        '2xl': '1rem',
-        '3xl': '1.5rem',
+      fontFamily: {
+        sans: ["var(--font-montserrat)", "sans-serif"],
       },
       boxShadow: {
-        'soft': '0 10px 30px -10px rgba(0, 102, 255, 0.08)',
-        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-      }
+        soft: "0 8px 24px rgba(83, 166, 216, 0.15)",
+        btn: "0 6px 16px rgba(83, 166, 216, 0.25)",
+      },
+      borderRadius: {
+        card: "24px",
+      },
     },
   },
   plugins: [],
 };
-
 export default config;

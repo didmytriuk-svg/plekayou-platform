@@ -2,8 +2,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/server'
-import { ArrowRight, Calendar, Heart, Users, BookOpen, ShieldCheck, Compass } from 'lucide-react'
+import { ArrowRight, Calendar, Users, BookOpen, ShieldCheck, Compass } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
+import { TestimonialsCarousel } from '@/components/TestimonialsCarousel'
+import { FaqSection } from '@/components/FaqSection'
 
 export const revalidate = 0
 
@@ -12,6 +14,21 @@ const montserrat = Montserrat({
   weight: ['400', '500', '600', '700'],
   variable: '--font-montserrat',
 })
+
+const founders = [
+  {
+    name: 'Діана Дмитрюк',
+    role: 'Керівниця, співзасновниця Plekayou',
+    bio: '«Для мене Plekayou — це про рівний шанс для кожної дитини. Якісна освіта не має залежати від обставин чи фінансових можливостей родини. Водночас це простір, де ти завжди будеш "своїм": безпечне місце, де можна вчитися, ставити будь-які питання і зростати поруч із тими, хто в тебе вірить.»',
+    image: '/images/diana.jpg',
+  },
+  {
+    name: 'Анастасія Хлань',
+    role: 'Співзасновниця Plekayou',
+    bio: '«Я люблю Plekayou за людей. Команда, репетитори, учні — всі вони створюють теплу спільноту, яка мотивує працювати задля кращого майбутнього України, ділитися українським та плекати українське разом. Дякую кожному та кожній за підтримку нашої ініціативи!»',
+    image: '/images/anastasiia.jpg',
+  },
+]
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -38,12 +55,12 @@ export default async function HomePage() {
       <InteractiveBackground />
 
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section className="relative pt-28 pb-20 px-6 max-w-7xl mx-auto z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <section className="relative pt-24 pb-16 px-6 max-w-7xl mx-auto z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <div className="lg:col-span-7 space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-[#353535] leading-[1.05]">
-              Плекай майбутнє <span className="text-[#0284c7] underline decoration-[#BDE5FF] decoration-wavy decoration-4">своєї</span> країни
+              Плекай майбутнє <span className="text-[#53A6D8] underline decoration-[#BDE5FF] decoration-wavy decoration-4">своєї</span> країни
             </h1>
 
             <p className="text-lg md:text-xl text-[#353535]/75 font-medium leading-relaxed max-w-2xl">
@@ -72,12 +89,12 @@ export default async function HomePage() {
                 src="/logo.png" 
                 alt="Plekayou Logo" 
                 fill 
-                className="object-contain object-left filter brightness-0 invert drop-shadow-[0_8px_15px_rgba(83,166,216,0.25)]"
+                className="object-contain object-left"
                 priority
               />
             </div>
 
-            <div className="space-y-4 font-[family-name:var(--font-montserrat)]">
+            <div className="space-y-4">
               <div className="border-t border-[#BDE5FF] pt-4 flex justify-between items-baseline">
                 <span className="text-xs uppercase tracking-wider text-[#353535]/60 font-semibold">Успішних пар</span>
                 <span className="text-3xl font-bold text-[#53A6D8]">{pairs}+</span>
@@ -128,23 +145,97 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ───────────────────────── ЗАСНОВНИЦІ ───────────────────────── */}
+      <section className="max-w-7xl mx-auto px-6 py-20 relative z-10 border-t border-[#BDE5FF]/40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <div className="lg:col-span-5 flex flex-col items-start">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#353535] leading-tight mb-6">
+              Засновниці <br /> ініціативи
+            </h2>
+
+            <svg
+              width="84"
+              height="16"
+              viewBox="0 0 84 16"
+              fill="none"
+              className="mb-8 text-[#53A6D8]"
+            >
+              <path
+                d="M2 10C10 2 18 14 26 6C34 -2 42 14 50 6C58 -2 66 14 74 6C78 2 80 6 82 8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 text-base font-semibold text-[#353535] border-b-2 border-[#353535] pb-1 hover:text-[#53A6D8] hover:border-[#53A6D8] transition-colors"
+            >
+              Переглянути команду
+              <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col">
+            {founders.map((person, index) => (
+              <div
+                key={person.name}
+                className={`flex flex-col sm:flex-row items-start gap-6 py-8 ${
+                  index !== founders.length - 1
+                    ? 'border-b border-[#BDE5FF]'
+                    : ''
+                }`}
+              >
+                <div className="w-24 h-24 shrink-0 rounded-full overflow-hidden bg-[#BDE5FF]/20 border-2 border-[#BDE5FF] shadow-[0_8px_20px_rgba(83,166,216,0.15)]">
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-xl md:text-2xl font-bold text-[#353535] mb-1">
+                    {person.name}
+                  </h3>
+                  <p className="text-sm font-semibold text-[#53A6D8] mb-2.5">
+                    {person.role}
+                  </p>
+                  <p className="text-sm md:text-base font-medium text-[#353535]/70 leading-relaxed">
+                    {person.bio}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ───────────────────────── ВІДГУКИ (карусель) ───────────────────────── */}
+      <TestimonialsCarousel pairs={pairs} />
+
       {/* ───────────────────────── ЦІННОСТІ ───────────────────────── */}
-      <section className="bg-[#BDE5FF]/10 py-24 border-y border-[#BDE5FF]/30 relative z-10">
+      <section className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-6 space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8]">Наша місія</span>
-            <h2 className="text-3xl md:text-4xl font-bold">Сприяти всебічному розвитку української молоді</h2>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8]">Наші цінності</span>
+            <h2 className="text-3xl md:text-4xl font-bold">На чому тримається Plekayou</h2>
             <p className="text-xs font-medium text-[#353535]/70 leading-relaxed">
-              Простір якісної освіти, підтримки та розвитку для кожного учасника нашого ком&apos;юніті.
+              Чотири принципи, які визначають, як ми вчимо, підтримуємо й будуємо спільноту.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Heart, title: 'Любов та підтримка', text: 'Наші менеджери створюють та підтримують атмосферу, яка б сприяла плідному навчанню.' },
-              { icon: ShieldCheck, title: 'Довіра', text: 'Ми створюємо можливості для навчання, але не контролюємо його перебіг, кількість та тривалість занять.' },
-              { icon: Users, title: 'Повага', text: 'Ми віримо в те, що кожна унікальна особистість збагачує нашу команду та робить сильнішими.' },
-              { icon: BookOpen, title: 'Українська мова', text: 'Для нас важливо не забувати про своє коріння та плекати майбутнє країни.' },
+              { icon: BookOpen, title: 'Доступність', text: 'Якісні знання не мають коштувати грошей або залежати від обставин чи місця, де живе дитина.' },
+              { icon: Users, title: 'Рівність', text: 'У нас немає «зверху вниз»: усі на рівних, без страху помилятися чи ставити будь-які питання.' },
+              { icon: ShieldCheck, title: 'Свобода', text: 'Пари самі обирають свій темп, формат і графік. Ми допомагаємо, а не контролюємо.' },
+              { icon: Compass, title: 'Україноцентричність', text: 'Навчаємо українською, плекаємо своє й разом працюємо заради майбутнього України.' },
             ].map((val, i) => (
               <div key={i} className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 space-y-4 shadow-[0_8px_25px_rgba(83,166,216,0.06)]">
                 <div className="w-10 h-10 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center">
@@ -158,49 +249,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────────── ЩО МИ ЗРОБИЛИ? ───────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 space-y-10 py-24 relative z-10">
-        <div className="space-y-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8]">Статистика</span>
-          <h2 className="text-3xl md:text-4xl font-bold">Що ми зробили?</h2>
-          <p className="text-xs font-medium text-[#353535]/60">Наші досягнення у цифрах та фактах з моменту заснування</p>
-        </div>
+      {/* ───────────────────────── FAQ (Поширені питання) ───────────────────────── */}
+      <FaqSection />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-3">
-            <p className="text-xs sm:text-sm font-medium text-[#353535] leading-relaxed">
-              Ми розпочали свою діяльність наприкінці квітня 2023 року, але те, що вже встигли зробити, надихає нас не зупинятися і працювати із ще більшим ентузіазмом.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-2">
-            <div className="text-4xl md:text-5xl font-bold text-[#53A6D8] tracking-tight">300+</div>
-            <p className="text-xs font-semibold text-[#353535]">учнівсько-викладацьких тандемів було створено з нашою допомогою</p>
-          </div>
-
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-2">
-            <div className="text-4xl md:text-5xl font-bold text-[#53A6D8] tracking-tight">8</div>
-            <p className="text-xs font-semibold text-[#353535]">онлайн-зустрічей розмовного клубу</p>
-          </div>
-
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-2">
-            <div className="text-4xl md:text-5xl font-bold text-[#53A6D8] tracking-tight">900+</div>
-            <p className="text-xs font-semibold text-[#353535]">волонтерських годин навчання</p>
-          </div>
-
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-2">
-            <div className="text-4xl md:text-5xl font-bold text-[#53A6D8] tracking-tight">8</div>
-            <p className="text-xs font-semibold text-[#353535]">різноманітних подій організували для наших репетиторів і не тільки</p>
-          </div>
-
-          <div className="p-8 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.06)] flex flex-col justify-center space-y-2">
-            <div className="text-4xl md:text-5xl font-bold text-[#53A6D8] tracking-tight">3</div>
-            <p className="text-xs font-semibold text-[#353535]">книжки прочитали й обговорили на онлайн засіданнях розмовного клубу</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────── ШВИДКА НАВІГАЦІЯ (Винесено вище у стилі сторінки) ───────────────────────── */}
+      {/* ───────────────────────── ШВИДКА НАВІГАЦІЯ ───────────────────────── */}
       <section className="max-w-7xl mx-auto px-6 py-12 relative z-10">
         <div className="p-8 md:p-12 rounded-[2.5rem] bg-white border border-[#BDE5FF]/60 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-[0_8px_25px_rgba(83,166,216,0.06)]">
           <div className="space-y-2 text-center lg:text-left">
