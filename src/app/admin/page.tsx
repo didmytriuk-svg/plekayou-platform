@@ -3,7 +3,6 @@
 export const dynamic = 'force-dynamic'
 
 import { useState, useEffect, useMemo } from 'react'
-import { Montserrat } from 'next/font/google'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
@@ -21,6 +20,7 @@ import {
   Eye,
   X,
   CheckCircle2,
+  XCircle,
   UserX,
   Trash2,
   Mail,
@@ -28,16 +28,43 @@ import {
   Send,
   Timer,
   Save,
+  ClipboardCheck,
 } from 'lucide-react'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-})
 
 type Application = Record<string, any> & { id: string | number }
 type TabType = 'volunteers' | 'students'
+
+interface McqAnswerItem {
+  type: string
+  question: string
+  selectedIndex: number
+  selectedText: string
+  correctIndex: number | null
+  correctText: string
+  isCorrect: boolean
+}
+
+interface OpenAnswerItem {
+  type: string
+  question: string
+  answer: string
+}
+
+interface TestResult {
+  id: string
+  teacher_email: string
+  teacher_name: string | null
+  subject: string
+  auto_score: number
+  auto_total: number
+  auto_passed: boolean
+  mcq_answers: Record<string, McqAnswerItem> | null
+  open_answers: Record<string, OpenAnswerItem> | null
+  manual_score: number | null
+  total_score: number | null
+  status: 'failed_auto' | 'pending_review' | 'approved' | 'rejected'
+  created_at: string
+}
 
 export default function AdminDashboardPage() {
   const supabase = createClient()
@@ -59,6 +86,12 @@ export default function AdminDashboardPage() {
   const [actionLoadingId, setActionLoadingId] = useState<string | number | null>(null)
   const [hoursInput, setHoursInput] = useState<string>('0')
   const [savingHours, setSavingHours] = useState(false)
+
+  // Стан для результатів тестування в модалці
+  const [teacherTests, setTeacherTests] = useState<TestResult[]>([])
+  const [loadingTests, setLoadingTests] = useState(false)
+  const [manualScores, setManualScores] = useState<Record<string, number>>({})
+  const [savingTestId, setSavingTestId] = useState<string | null>(null)
 
   useEffect(() => {
     async function checkAuthAndFetchData() {
@@ -115,12 +148,41 @@ export default function AdminDashboardPage() {
     checkAuthAndFetchData()
   }, [supabase, router])
 
-  // Синхронізуємо поле редагування годин, коли відкривається модалка
+  // Синхронізуємо години та підтягуємо результати тесту при відкритті модалки
   useEffect(() => {
     if (selected?.type === 'volunteers') {
       setHoursInput(String(selected.item.volunteer_hours ?? 0))
+
+      const email = selected.item.email
+      if (!email) {
+        setTeacherTests([])
+        return
+      }
+
+      setLoadingTests(true)
+      supabase
+        .from('teacher_test_results')
+        .select('*')
+        .eq('teacher_email', email)
+        .order('created_at', { ascending: false })
+        .then(({ data, error }) => {
+          if (!error && data) {
+            const list = data as TestResult[]
+            setTeacherTests(list)
+            const initial: Record<string, number> = {}
+            for (const t of list) {
+              initial[t.id] = t.manual_score ?? 0
+            }
+            setManualScores(initial)
+          } else {
+            setTeacherTests([])
+          }
+          setLoadingTests(false)
+        })
+    } else {
+      setTeacherTests([])
     }
-  }, [selected])
+  }, [selected, supabase])
 
   const totalVolunteerHours = useMemo(() => {
     return volunteersList.reduce(
@@ -172,6 +234,37 @@ export default function AdminDashboardPage() {
       alert('Не вдалося зберегти години: ' + error.message)
     }
     setSavingHours(false)
+  }
+
+  const updateTestResult = async (
+    test: TestResult,
+    newStatus: 'approved' | 'rejected'
+  ) => {
+    setSavingTestId(test.id)
+    const mScore = Number(manualScores[test.id] ?? 0)
+    const tScore = test.auto_score + mScore
+
+    const { error } = await supabase
+      .from('teacher_test_results')
+      .update({
+        manual_score: mScore,
+        total_score: tScore,
+        status: newStatus,
+      })
+      .eq('id', test.id)
+
+    if (!error) {
+      setTeacherTests((prev) =>
+        prev.map((t) =>
+          t.id === test.id
+            ? { ...t, manual_score: mScore, total_score: tScore, status: newStatus }
+            : t
+        )
+      )
+    } else {
+      alert('Не вдалося зберегти оцінку тесту: ' + error.message)
+    }
+    setSavingTestId(null)
   }
 
   const updateStatus = async (id: string | number, newStatus: string, type: TabType) => {
@@ -314,6 +407,31 @@ export default function AdminDashboardPage() {
     }
   }
 
+  const getTestStatusBadge = (status: TestResult['status']) => {
+    switch (status) {
+      case 'approved':
+        return {
+          label: 'Схвалено',
+          cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        }
+      case 'pending_review':
+        return {
+          label: 'Очікує перевірки',
+          cls: 'bg-blue-50 text-blue-700 border border-blue-200',
+        }
+      case 'failed_auto':
+        return {
+          label: 'Не пройшов тест (<3/4)',
+          cls: 'bg-amber-50 text-amber-700 border border-amber-200',
+        }
+      case 'rejected':
+        return {
+          label: 'Відхилено',
+          cls: 'bg-rose-50 text-rose-700 border border-rose-200',
+        }
+    }
+  }
+
   const getDisplayName = (item: Application) =>
     item.full_name ||
     item.name ||
@@ -329,9 +447,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div
-      className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex flex-col`}
-    >
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex flex-col">
       <InteractiveBackground />
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 py-12 flex-grow w-full space-y-10">
@@ -484,7 +600,7 @@ export default function AdminDashboardPage() {
                   : `Усі заявки учнів (${filteredList.length})`}
               </h2>
               <p className="text-xs text-[#353535]/60 mt-1">
-                Натисни на заявку, щоб переглянути всю анкету, змінити статус або волонтерські години
+                Натисни на заявку, щоб переглянути всю анкету, результати тесту, змінити статус або волонтерські години
               </p>
             </div>
 
@@ -588,7 +704,7 @@ export default function AdminDashboardPage() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="bg-white rounded-[2.5rem] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 border border-[#BDE5FF] shadow-2xl space-y-6"
+            className="bg-white rounded-[2.5rem] max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 md:p-8 border border-[#BDE5FF] shadow-2xl space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#BDE5FF]/50 pb-4">
@@ -715,6 +831,181 @@ export default function AdminDashboardPage() {
                   </div>
                 ))}
             </div>
+
+            {/* ─────────── РЕЗУЛЬТАТИ ТЕСТУВАННЯ ВИКЛАДАЧА ─────────── */}
+            {selected.type === 'volunteers' && (
+              <div className="pt-4 border-t border-[#BDE5FF]/50 space-y-4">
+                <div className="flex items-center gap-2">
+                  <ClipboardCheck className="w-5 h-5 text-[#53A6D8]" />
+                  <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#353535]">
+                    Результати тестування
+                  </h4>
+                </div>
+
+                {loadingTests ? (
+                  <div className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#BDE5FF]/40 text-xs text-[#353535]/60">
+                    Завантаження відповідей тесту...
+                  </div>
+                ) : teacherTests.length === 0 ? (
+                  <div className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#BDE5FF]/40 text-xs text-[#353535]/60">
+                    Цей кандидат ще не проходив тестування (або обрав «Інший предмет»).
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {teacherTests.map((test) => {
+                      const tBadge = getTestStatusBadge(test.status)
+                      const mcqList = test.mcq_answers ? Object.values(test.mcq_answers) : []
+                      const openList = test.open_answers ? Object.values(test.open_answers) : []
+                      const currentTotal = test.auto_score + Number(manualScores[test.id] ?? 0)
+
+                      return (
+                        <div
+                          key={test.id}
+                          className="p-5 rounded-3xl bg-[#F8FBFF] border border-[#BDE5FF] space-y-4"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BDE5FF]/50 pb-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-sm text-[#353535]">
+                                {test.subject}
+                              </span>
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tBadge.cls}`}
+                              >
+                                {tBadge.label}
+                              </span>
+                            </div>
+                            <div className="text-xs font-bold text-[#53A6D8]">
+                              Тест: {test.auto_score}/{test.auto_total} • Разом:{' '}
+                              {test.total_score ?? currentTotal}/10
+                            </div>
+                          </div>
+
+                          {/* Тестові питання (mcq + logic) */}
+                          {mcqList.length > 0 && (
+                            <div className="space-y-2.5">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/60">
+                                Тестова частина (база + логіка)
+                              </p>
+                              {mcqList.map((ans, idx) => (
+                                <div
+                                  key={idx}
+                                  className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
+                                    ans.isCorrect
+                                      ? 'bg-emerald-50/70 border-emerald-200'
+                                      : 'bg-rose-50/70 border-rose-200'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-bold uppercase text-[10px] text-[#53A6D8]">
+                                      {ans.type === 'logic' ? 'Логіка' : 'Профільне'}
+                                    </span>
+                                    <span
+                                      className={`inline-flex items-center gap-1 font-bold text-[11px] ${
+                                        ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'
+                                      }`}
+                                    >
+                                      {ans.isCorrect ? (
+                                        <>
+                                          <CheckCircle2 className="w-3.5 h-3.5" /> Правильно
+                                        </>
+                                      ) : (
+                                        <>
+                                          <XCircle className="w-3.5 h-3.5" /> Помилка
+                                        </>
+                                      )}
+                                    </span>
+                                  </div>
+                                  <p className="font-semibold text-[#353535]">
+                                    {idx + 1}. {ans.question}
+                                  </p>
+                                  <p className="text-[#353535]/85">
+                                    <strong>Відповідь:</strong> {ans.selectedText || '—'}
+                                  </p>
+                                  {!ans.isCorrect && (
+                                    <p className="text-emerald-800">
+                                      <strong>Правильно:</strong> {ans.correctText || '—'}
+                                    </p>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Відкриті відповіді (explain + case) */}
+                          {openList.length > 0 && (
+                            <div className="space-y-2.5">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/60">
+                                Відкриті відповіді (пояснення та кейс)
+                              </p>
+                              {openList.map((ans, idx) => (
+                                <div
+                                  key={idx}
+                                  className="p-3.5 rounded-2xl bg-white border border-[#BDE5FF]/60 space-y-1.5"
+                                >
+                                  <span className="text-[10px] font-bold uppercase text-[#53A6D8]">
+                                    {ans.type === 'explain' ? 'Поясни просто' : 'Кейс з учнем'}
+                                  </span>
+                                  <p className="text-xs font-semibold text-[#353535]/85">
+                                    {ans.question}
+                                  </p>
+                                  <p className="text-xs md:text-sm text-[#353535] whitespace-pre-wrap pt-1 border-t border-slate-100">
+                                    {ans.answer || '—'}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Ручне оцінювання відкритих відповідей */}
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#BDE5FF]/40">
+                            <div className="flex items-center gap-2">
+                              <label className="text-xs font-bold text-[#353535]/75">
+                                Бал за відкриті (0–6):
+                              </label>
+                              <input
+                                type="number"
+                                min={0}
+                                max={6}
+                                value={manualScores[test.id] ?? 0}
+                                onChange={(e) =>
+                                  setManualScores((prev) => ({
+                                    ...prev,
+                                    [test.id]: Math.max(0, Math.min(6, Number(e.target.value))),
+                                  }))
+                                }
+                                className="w-16 px-2 py-1.5 rounded-xl border border-[#BDE5FF] bg-white text-xs font-bold text-center"
+                              />
+                              <span className="text-xs text-[#353535]/60">
+                                Всього: <strong>{currentTotal}/10</strong>
+                              </span>
+                            </div>
+
+                            <div className="flex gap-2">
+                              <button
+                                type="button"
+                                disabled={savingTestId === test.id}
+                                onClick={() => updateTestResult(test, 'approved')}
+                                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold disabled:opacity-50"
+                              >
+                                Зарахувати тест
+                              </button>
+                              <button
+                                type="button"
+                                disabled={savingTestId === test.id}
+                                onClick={() => updateTestResult(test, 'rejected')}
+                                className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold disabled:opacity-50"
+                              >
+                                Відхилити тест
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#BDE5FF]/50">
               <div className="flex flex-wrap gap-2">

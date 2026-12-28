@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import "@/app/globals.css";
+import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "PLEKAYOU — Освітня ініціатива",
-  description: "Peer-to-peer освіта та волонтерські можливості для молоді в Україні.",
-  icons: {
-    icon: "/icon.svg",
-  },
+  title: "PLEKAYOU",
+  description: "Волонтерська освітня ініціатива PLEKAYOU",
 };
 
 export default function RootLayout({
@@ -18,7 +15,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uk">
-      <body className="min-h-screen flex flex-col selection:bg-primary-500 selection:text-white">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen flex flex-col font-sans antialiased">
         <Header />
         <main className="flex-grow">
           {children}

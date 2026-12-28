@@ -26,6 +26,7 @@ export function Header() {
           <Link href="/articles" className="hover:text-sky-600 transition-colors">Блог</Link>
           <Link href="/join/volunteer" className="hover:text-sky-600 transition-colors">Стати волонтером</Link>
           <Link href="/join/student" className="hover:text-sky-600 transition-colors">Стати учнем</Link>
+          <Link href="/feedback" className="hover:text-sky-600 transition-colors">Фідбек</Link>
         </nav>
 
         <div className="flex items-center gap-3">
