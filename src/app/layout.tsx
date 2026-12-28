@@ -6,6 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "PLEKAYOU — Освітня ініціатива",
   description: "Peer-to-peer освіта та волонтерські можливості для молоді в Україні.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
