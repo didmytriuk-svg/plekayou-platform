@@ -1,13 +1,6 @@
 import Link from 'next/link'
-import { Montserrat } from 'next/font/google'
 import { ArrowLeft, ArrowRight, Heart, Sparkles } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 const founders = [
   {
@@ -45,9 +38,7 @@ const team = [
 
 export default function AboutPage() {
   return (
-    <div
-      className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] min-h-screen relative overflow-hidden`}
-    >
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] min-h-screen relative overflow-hidden">
       <InteractiveBackground />
 
       {/* ───────────────────────── HERO ───────────────────────── */}

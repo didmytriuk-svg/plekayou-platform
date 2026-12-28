@@ -1,17 +1,10 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/client'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { Calendar, Clock, MapPin, Sparkles, ArrowRight, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 export default function PublicEventsPage() {
   const supabase = createClient()
@@ -28,7 +21,7 @@ export default function PublicEventsPage() {
   }, [supabase])
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen">
       <InteractiveBackground />
 
       <section className="relative pt-28 pb-12 px-6 max-w-6xl mx-auto z-10 space-y-4">

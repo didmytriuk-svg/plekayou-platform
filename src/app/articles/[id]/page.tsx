@@ -1,17 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/server'
 import { ArrowLeft, BookOpen, Calendar } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 
 export const revalidate = 0
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-})
 
 function renderInlineBold(text: string) {
   const parts = text.split(/(\*\*.*?\*\*)/g)
@@ -189,9 +182,7 @@ export default async function ArticleDetailPage({
   }
 
   return (
-    <div
-      className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen`}
-    >
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen">
       <InteractiveBackground />
 
       <article className="relative pt-24 pb-28 px-6 max-w-4xl mx-auto z-10 space-y-8">

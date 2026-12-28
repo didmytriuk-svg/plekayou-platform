@@ -1,19 +1,12 @@
 'use client'
 
-import { Montserrat } from 'next/font/google'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
-
 export default function LoginSelectionPage() {
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6">
       <InteractiveBackground />
 
       <div className="w-full max-w-xl p-8 md:p-12 rounded-[3rem] bg-white border border-[#BDE5FF] shadow-[0_20px_50px_rgba(83,166,216,0.1)] relative z-10 space-y-8 text-center">

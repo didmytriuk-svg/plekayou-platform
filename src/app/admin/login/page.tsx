@@ -3,18 +3,11 @@
 export const dynamic = 'force-dynamic'
 
 import { useState } from 'react'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/client'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { ShieldCheck, Mail, Lock, ArrowRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-})
 
 export default function AdminLoginPage() {
   const supabase = createClient()
@@ -48,7 +41,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#EAF4FB] min-h-screen flex items-center justify-center p-6 relative overflow-hidden`}>
+    <div className="font-sans text-[#353535] bg-[#EAF4FB] min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
       <InteractiveBackground />
       
       <div className="w-full max-w-md p-10 rounded-[3rem] bg-white border border-[#BDE5FF]/60 shadow-[0_20px_60px_rgba(83,166,216,0.15)] relative z-10 space-y-8 animate-fadeIn">

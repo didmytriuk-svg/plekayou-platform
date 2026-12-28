@@ -1,18 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/client'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { GraduationCap, Mail, Lock, ArrowRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 export default function TeacherLoginPage() {
   const supabase = createClient()
@@ -62,13 +55,13 @@ export default function TeacherLoginPage() {
       })
 
       if (authError) {
-        // Якщо Supabase Auth з якимось нюансом повернув помилку, але пароль в базі ідеально збігся, 
+        // Якщо Supabase Auth з якимось нюансом повернув помилку, але пароль в базі ідеально збігся,
         // робимо примусову реєстрацію/оновлення сесії в Auth для цього користувача прямо зараз
         await supabase.auth.signUp({
           email: email.trim().toLowerCase(),
           password,
         })
-        
+
         await supabase.auth.signInWithPassword({
           email: email.trim().toLowerCase(),
           password,
@@ -86,7 +79,7 @@ export default function TeacherLoginPage() {
   }
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6">
       <InteractiveBackground />
 
       <div className="w-full max-w-md p-8 md:p-12 rounded-[3rem] bg-white border border-[#BDE5FF] shadow-[0_20px_50px_rgba(83,166,216,0.1)] relative z-10 space-y-8">
@@ -108,14 +101,16 @@ export default function TeacherLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/70">Електронна пошта</label>
+            <label className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/70">
+              Електронна пошта
+            </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-[#53A6D8] absolute left-4 top-1/2 -translate-y-1/2" />
-              <input 
-                type="email" 
+              <input
+                type="email"
                 required
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="teacher@example.com"
                 className="w-full pl-11 pr-5 py-4 rounded-2xl bg-[#F8FBFF] border border-[#BDE5FF] text-xs font-medium focus:outline-none focus:border-[#53A6D8]"
               />
@@ -123,22 +118,24 @@ export default function TeacherLoginPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/70">Пароль</label>
+            <label className="text-[10px] font-bold uppercase tracking-wider text-[#353535]/70">
+              Пароль
+            </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-[#53A6D8] absolute left-4 top-1/2 -translate-y-1/2" />
-              <input 
-                type="password" 
+              <input
+                type="password"
                 required
                 value={password}
-                onChange={e => setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full pl-11 pr-5 py-4 rounded-2xl bg-[#F8FBFF] border border-[#BDE5FF] text-xs font-medium focus:outline-none focus:border-[#53A6D8]"
               />
             </div>
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
             className="w-full py-4 rounded-2xl text-xs font-bold text-white bg-[#53A6D8] hover:bg-[#3f8dbe] transition-all shadow-[0_10px_25px_rgba(83,166,216,0.3)] flex items-center justify-center gap-2"
           >
@@ -147,7 +144,10 @@ export default function TeacherLoginPage() {
         </form>
 
         <div className="text-center pt-2">
-          <Link href="/" className="text-xs font-bold text-[#353535]/60 hover:text-[#53A6D8] transition-colors">
+          <Link
+            href="/"
+            className="text-xs font-bold text-[#353535]/60 hover:text-[#53A6D8] transition-colors"
+          >
             &larr; На головну сторінку
           </Link>
         </div>

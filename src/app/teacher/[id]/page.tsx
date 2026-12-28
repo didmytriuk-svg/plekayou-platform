@@ -2,16 +2,9 @@
 
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Montserrat } from 'next/font/google'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { GraduationCap, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 export default function LegacyTeacherPage() {
   const router = useRouter()
@@ -25,7 +18,7 @@ export default function LegacyTeacherPage() {
   }, [router])
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen flex items-center justify-center px-6">
       <InteractiveBackground />
 
       <div className="max-w-md w-full p-10 rounded-[3rem] bg-white border border-[#BDE5FF] shadow-[0_20px_50px_rgba(83,166,216,0.1)] text-center relative z-10 space-y-6">
@@ -40,7 +33,7 @@ export default function LegacyTeacherPage() {
           </p>
         </div>
 
-        <Link 
+        <Link
           href="/teacher/login"
           className="w-full py-4 rounded-2xl bg-[#53A6D8] text-white text-xs font-bold hover:bg-[#3f8dbe] transition-all shadow-md flex items-center justify-center gap-2"
         >

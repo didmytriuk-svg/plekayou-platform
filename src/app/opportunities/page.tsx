@@ -1,16 +1,9 @@
 import Link from 'next/link'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/server'
 import { Compass, ArrowRight } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 
 export const revalidate = 0
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 export default async function OpportunitiesPage() {
   const supabase = await createClient()
@@ -22,7 +15,7 @@ export default async function OpportunitiesPage() {
   const oppList = opportunities || []
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen">
       <InteractiveBackground />
 
       <section className="relative pt-24 pb-16 px-6 max-w-7xl mx-auto z-10 space-y-4">

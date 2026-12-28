@@ -1,18 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/client'
 import { Printer, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-})
 
 export default function TeacherCertificatePage() {
   const supabase = createClient()
@@ -91,9 +84,7 @@ export default function TeacherCertificatePage() {
   }
 
   return (
-    <div
-      className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#EAF4FB] relative overflow-x-hidden min-h-screen py-8 px-4 flex flex-col items-center justify-center print:bg-white print:p-0 print:m-0`}
-    >
+    <div className="font-sans text-[#353535] bg-[#EAF4FB] relative overflow-x-hidden min-h-screen py-8 px-4 flex flex-col items-center justify-center print:bg-white print:p-0 print:m-0">
       {/* СТИЛІ ДЛЯ ІДЕАЛЬНОГО АЛЬБОМНОГО ДРУКУ НА 1 АРКУШ */}
       <style jsx global>{`
         @media print {

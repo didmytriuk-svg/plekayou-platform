@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/server'
 import { ArrowRight, Calendar, Users, BookOpen, ShieldCheck, Compass } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
@@ -8,12 +7,6 @@ import { TestimonialsCarousel } from '@/components/TestimonialsCarousel'
 import { FaqSection } from '@/components/FaqSection'
 
 export const revalidate = 0
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-montserrat',
-})
 
 const founders = [
   {
@@ -51,7 +44,7 @@ export default async function HomePage() {
   const hours = volunteersCount && volunteersCount > 0 ? volunteersCount * 50 : 900
 
   return (
-    <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden`}>
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden">
       <InteractiveBackground />
 
       {/* ───────────────────────── HERO ───────────────────────── */}

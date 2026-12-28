@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { Montserrat } from 'next/font/google'
 import { createClient } from '@/lib/supabase/client'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import {
@@ -20,12 +19,6 @@ import {
   X,
 } from 'lucide-react'
 import Link from 'next/link'
-
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
-})
 
 function extractSubjects(raw: any): string[] {
   if (!raw) return []
@@ -298,9 +291,7 @@ export default function AdminPairsPage() {
   })
 
   return (
-    <div
-      className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen`}
-    >
+    <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen">
       <InteractiveBackground />
 
       <section className="relative pt-24 pb-8 px-6 max-w-7xl mx-auto z-10 space-y-4">
