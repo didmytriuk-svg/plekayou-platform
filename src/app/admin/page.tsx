@@ -29,6 +29,8 @@ import {
   Timer,
   Save,
   ClipboardCheck,
+  Link2,
+  ArrowRight,
 } from 'lucide-react'
 
 type Application = Record<string, any> & { id: string | number }
@@ -483,6 +485,65 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
+        {/* ───────────────────────── ШВИДКИЙ ДОСТУП ДО РОЗДІЛІВ (CMS) ───────────────────────── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/admin/pairs"
+            className="group p-6 rounded-[2rem] bg-white border border-[#BDE5FF] hover:border-[#53A6D8] hover:shadow-md transition-all flex items-center justify-between gap-3"
+          >
+            <div className="space-y-1">
+              <div className="w-9 h-9 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center mb-2">
+                <Link2 className="w-4 h-4" />
+              </div>
+              <h3 className="font-bold text-base">Пари</h3>
+              <p className="text-xs text-[#353535]/65">Матчинг учнів і викладачів</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#53A6D8] group-hover:translate-x-1 transition-transform shrink-0" />
+          </Link>
+
+          <Link
+            href="/admin/events"
+            className="group p-6 rounded-[2rem] bg-white border border-[#BDE5FF] hover:border-[#53A6D8] hover:shadow-md transition-all flex items-center justify-between gap-3"
+          >
+            <div className="space-y-1">
+              <div className="w-9 h-9 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center mb-2">
+                <Calendar className="w-4 h-4" />
+              </div>
+              <h3 className="font-bold text-base">Події</h3>
+              <p className="text-xs text-[#353535]/65">Додати / видалити заходи</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#53A6D8] group-hover:translate-x-1 transition-transform shrink-0" />
+          </Link>
+
+          <Link
+            href="/admin/opportunities"
+            className="group p-6 rounded-[2rem] bg-white border border-[#BDE5FF] hover:border-[#53A6D8] hover:shadow-md transition-all flex items-center justify-between gap-3"
+          >
+            <div className="space-y-1">
+              <div className="w-9 h-9 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center mb-2">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <h3 className="font-bold text-base">Можливості</h3>
+              <p className="text-xs text-[#353535]/65">Гранти, обміни, курси</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#53A6D8] group-hover:translate-x-1 transition-transform shrink-0" />
+          </Link>
+
+          <Link
+            href="/admin/articles"
+            className="group p-6 rounded-[2rem] bg-white border border-[#BDE5FF] hover:border-[#53A6D8] hover:shadow-md transition-all flex items-center justify-between gap-3"
+          >
+            <div className="space-y-1">
+              <div className="w-9 h-9 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center mb-2">
+                <FileText className="w-4 h-4" />
+              </div>
+              <h3 className="font-bold text-base">Блог</h3>
+              <p className="text-xs text-[#353535]/65">Публікація нових статей</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#53A6D8] group-hover:translate-x-1 transition-transform shrink-0" />
+          </Link>
+        </div>
+
         {/* ───────────────────────── СТАТИСТИКА ───────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
           <div
@@ -525,7 +586,10 @@ export default function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 shadow-sm space-y-2">
+          <Link
+            href="/admin/events"
+            className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 hover:border-[#53A6D8] transition-all shadow-sm space-y-2 block"
+          >
             <div className="w-10 h-10 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center">
               <Calendar className="w-5 h-5" />
             </div>
@@ -533,9 +597,12 @@ export default function AdminDashboardPage() {
             <p className="text-[11px] font-bold text-[#353535]/60 uppercase tracking-wider">
               Події
             </p>
-          </div>
+          </Link>
 
-          <div className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 shadow-sm space-y-2">
+          <Link
+            href="/admin/opportunities"
+            className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 hover:border-[#53A6D8] transition-all shadow-sm space-y-2 block"
+          >
             <div className="w-10 h-10 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -543,9 +610,12 @@ export default function AdminDashboardPage() {
             <p className="text-[11px] font-bold text-[#353535]/60 uppercase tracking-wider">
               Можливості
             </p>
-          </div>
+          </Link>
 
-          <div className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 shadow-sm space-y-2">
+          <Link
+            href="/admin/articles"
+            className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF]/60 hover:border-[#53A6D8] transition-all shadow-sm space-y-2 block"
+          >
             <div className="w-10 h-10 rounded-xl bg-[#BDE5FF]/30 text-[#53A6D8] flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
@@ -553,7 +623,7 @@ export default function AdminDashboardPage() {
             <p className="text-[11px] font-bold text-[#353535]/60 uppercase tracking-wider">
               Статті
             </p>
-          </div>
+          </Link>
         </div>
 
         {/* ───────────────────────── СПИСОК ЗАЯВОК ───────────────────────── */}

@@ -1,11 +1,21 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Heart, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Heart, Sparkles, Instagram, Mail } from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 
-const founders = [
+interface Person {
+  name: string
+  role: string
+  quote: string
+  image: string
+  imageClass?: string
+  instagram?: string
+  email?: string
+}
+
+const founders: Person[] = [
   {
     name: 'Діана Дмитрюк',
-    role: 'Керівниця, співзасновниця Plekayou',
+    role: 'Керівниця та співзасновниця Plekayou',
     quote:
       '«Для мене Plekayou — це про рівний шанс для кожної дитини. Якісна освіта не має залежати від обставин чи фінансових можливостей родини. Водночас це простір, де ти завжди будеш "своїм": безпечне місце, де можна вчитися, ставити будь-які питання і зростати поруч із тими, хто в тебе вірить.»',
     image: '/images/diana.jpg',
@@ -19,22 +29,97 @@ const founders = [
   },
 ]
 
-const team = [
+const team: Person[] = [
   {
-    name: 'Богдан Савін',
-    role: 'Координатор менеджерського відділу',
+    name: 'Вікторія Носач',
+    role: 'Програмна координаторка',
     quote:
-      '«Plekayou — це вмотивовані люди, які прагнуть допомогти Україні. Вони надихають мене та наповнюють бажанням рухатися вперед попри всі перешкоди. Спільнота Plekayou — це нові друзі, нові ідеї, нові знання та досвід, що дуже для мене важливо!»',
-    image: '/images/bohdan.jpg',
+      '«Як викладачка та науковиця, я переконана, що освіта має бути доступною, цікавою та надихати на розвиток. Волонтерство для мене — це можливість ділитися своїми знаннями й досвідом, допомагаючи іншим реалізовувати власний потенціал. Plekayou — це можливість робити внесок у розвиток української освіти навіть поза стінами університету. Адже я вірю, що інвестиції в освіту молоді — це інвестиції в майбутнє України».',
+    image: '/images/viktoriia.jpg',
+    imageClass: 'scale-125',
+    instagram: 'https://www.instagram.com/victory_nosach',
+    email: 'victorynosach@gmail.com',
   },
   {
-    name: 'Женя Дубина',
-    role: 'Дизайнерка',
+    name: 'Марія Мошик',
+    role: 'Менеджерка подій та комунікацій',
     quote:
-      '«Plekayou надихає тим, що тут збираються активні та прогресивні люди. Вони втілюють в життя проєкти, мета яких — розвивати українську молодь.»',
-    image: '/images/zhenia.jpg',
+      '«Чим більше я вивчаю, тим більше я розумію наскільки величезний та невідомий світ.»',
+    image: '/images/mariia-moshyk.jpg',
+    instagram: 'https://www.instagram.com/superinckog/',
+  },
+  {
+    name: 'Марія Лученко',
+    role: 'Івент-менеджерка',
+    quote:
+      '«Волонтерство для мене — це можливість вийти за межі теорії та побачити, як ідеї перетворюються на реальні дії, як формується відповідальність і наскільки багато можна навчитися поза звичним середовищем.»',
+    image: '/images/mariia-luchenko.jpg',
+    instagram: 'https://www.instagram.com/luchmariiia/',
   },
 ]
+
+function PersonRow({
+  person,
+  isLast,
+}: {
+  person: Person
+  isLast: boolean
+}) {
+  return (
+    <div
+      className={`flex flex-col sm:flex-row items-start gap-6 py-8 ${
+        !isLast ? 'border-b border-[#BDE5FF]' : ''
+      }`}
+    >
+      <div className="w-32 h-32 shrink-0 rounded-full overflow-hidden bg-[#BDE5FF]/20 border-2 border-[#BDE5FF] shadow-[0_8px_20px_rgba(83,166,216,0.12)]">
+        <img
+          src={person.image}
+          alt={person.name}
+          className={`w-full h-full object-cover object-top ${person.imageClass || ''}`}
+        />
+      </div>
+
+      <div className="flex-1">
+        <h3 className="text-xl md:text-2xl font-bold text-[#353535] mb-1">
+          {person.name}
+        </h3>
+        <p className="text-sm font-semibold text-[#53A6D8] mb-3">
+          {person.role}
+        </p>
+        {person.quote && (
+          <p className="text-sm md:text-base font-medium text-[#353535]/75 leading-relaxed">
+            {person.quote}
+          </p>
+        )}
+
+        {(person.instagram || person.email) && (
+          <div className="flex flex-wrap items-center gap-3 pt-3">
+            {person.instagram && (
+              <a
+                href={person.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#53A6D8] hover:underline"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                Instagram
+              </a>
+            )}
+            {person.email && (
+              <a
+                href={`mailto:${person.email}`}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#53A6D8] hover:underline"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                {person.email}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
 
 export default function AboutPage() {
   return (
@@ -42,7 +127,7 @@ export default function AboutPage() {
       <InteractiveBackground />
 
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <section className="relative pt-24 pb-14 px-6 max-w-6xl mx-auto z-10">
+      <section className="relative pt-24 pb-12 px-6 max-w-6xl mx-auto z-10">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-bold text-[#53A6D8] hover:text-[#3f8dbe] mb-8 transition-colors"
@@ -74,7 +159,7 @@ export default function AboutPage() {
       </section>
 
       {/* ───────────────────────── ЗАСНОВНИЦІ ───────────────────────── */}
-      <section className="max-w-6xl mx-auto px-6 py-12 relative z-10">
+      <section className="max-w-6xl mx-auto px-6 py-10 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 flex flex-col items-start">
             <h2 className="text-3xl md:text-4xl font-bold text-[#353535] leading-tight mb-5">
@@ -98,78 +183,46 @@ export default function AboutPage() {
 
           <div className="lg:col-span-8 flex flex-col">
             {founders.map((person, index) => (
-              <div
+              <PersonRow
                 key={person.name}
-                className={`flex flex-col sm:flex-row items-start gap-6 py-8 ${
-                  index !== founders.length - 1
-                    ? 'border-b border-[#BDE5FF]'
-                    : ''
-                }`}
-              >
-                <div className="w-28 h-28 shrink-0 rounded-full overflow-hidden bg-[#BDE5FF]/20 border-2 border-[#BDE5FF] shadow-[0_8px_20px_rgba(83,166,216,0.15)]">
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-[#353535] mb-1">
-                    {person.name}
-                  </h3>
-                  <p className="text-sm font-semibold text-[#53A6D8] mb-3">
-                    {person.role}
-                  </p>
-                  <p className="text-sm md:text-base font-medium text-[#353535]/75 leading-relaxed">
-                    {person.quote}
-                  </p>
-                </div>
-              </div>
+                person={person}
+                isLast={index === founders.length - 1}
+              />
             ))}
           </div>
         </div>
       </section>
 
       {/* ───────────────────────── КОМАНДА ───────────────────────── */}
-      <section className="bg-[#BDE5FF]/15 py-20 px-6 border-y border-[#BDE5FF]/30 relative z-10 mt-10">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8]">
-              Наша команда
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#353535]">
-              Ті, хто рухає <span className="text-[#53A6D8]">Plekayou</span> щодня
+      <section className="max-w-6xl mx-auto px-6 py-12 relative z-10 border-t border-[#BDE5FF]/50">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 flex flex-col items-start">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#353535] leading-tight mb-5">
+              Наша <br /> команда
             </h2>
+            <svg
+              width="84"
+              height="16"
+              viewBox="0 0 84 16"
+              fill="none"
+              className="text-[#53A6D8]"
+            >
+              <path
+                d="M2 10C10 2 18 14 26 6C34 -2 42 14 50 6C58 -2 66 14 74 6C78 2 80 6 82 8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {team.map((member) => (
-              <div
+          <div className="lg:col-span-8 flex flex-col">
+            {team.map((member, index) => (
+              <PersonRow
                 key={member.name}
-                className="bg-white rounded-[2.5rem] p-8 border border-[#BDE5FF]/60 shadow-[0_8px_25px_rgba(83,166,216,0.08)] flex flex-col gap-6 hover:border-[#53A6D8] transition-all"
-              >
-                <div className="flex items-center gap-5">
-                  <div className="w-20 h-20 shrink-0 rounded-full overflow-hidden bg-[#BDE5FF]/20 border-2 border-[#BDE5FF] shadow-sm">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#353535]">
-                      {member.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-[#53A6D8] mt-1">
-                      {member.role}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-sm font-medium text-[#353535]/75 leading-relaxed">
-                  {member.quote}
-                </p>
-              </div>
+                person={member}
+                isLast={index === team.length - 1}
+              />
             ))}
           </div>
         </div>

@@ -19,7 +19,7 @@ export function Header() {
           />
         </Link>
         
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <nav className="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
           <Link href="/" className="hover:text-sky-600 transition-colors">Головна</Link>
           <Link href="/events" className="hover:text-sky-600 transition-colors">Події</Link>
           <Link href="/opportunities" className="hover:text-sky-600 transition-colors">Можливості</Link>
@@ -27,6 +27,7 @@ export function Header() {
           <Link href="/join/volunteer" className="hover:text-sky-600 transition-colors">Стати волонтером</Link>
           <Link href="/join/student" className="hover:text-sky-600 transition-colors">Стати учнем</Link>
           <Link href="/feedback" className="hover:text-sky-600 transition-colors">Фідбек</Link>
+          <Link href="/partners" className="hover:text-sky-600 transition-colors">Партнери</Link>
         </nav>
 
         <div className="flex items-center gap-3">
