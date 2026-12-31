@@ -100,6 +100,89 @@ export default async function HomePage() {
                 <span className="text-xs uppercase tracking-wider text-[#353535]/60 font-semibold">Діяльність</span>
                 <span className="text-3xl font-bold text-[#353535]">з 2023 року</span>
               </div>
+              <Link
+                href="/winter"
+                className="group border-t border-[#BDE5FF] pt-4 flex justify-between items-baseline hover:border-[#53A6D8] transition-colors"
+              >
+                <span className="text-xs uppercase tracking-wider text-[#53A6D8] font-bold">Новий потік</span>
+                <span className="text-sm font-bold text-[#353535] group-hover:text-[#53A6D8] inline-flex items-center gap-1 transition-colors">
+                  Зима — весна 2027
+                  <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </span>
+              </Link>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ───────────────────────── ПОТІК ЗИМА — ВЕСНА 2027 ───────────────────────── */}
+      <section className="max-w-7xl mx-auto px-6 py-20 relative z-10 border-t border-[#BDE5FF]/40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <div className="lg:col-span-5 flex flex-col items-start">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8] mb-3">
+              20 січня — 30 березня 2027
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold text-[#353535] leading-tight mb-6">
+              Потік <br /> зима — весна <br /> 2027
+            </h2>
+
+            <svg
+              width="84"
+              height="16"
+              viewBox="0 0 84 16"
+              fill="none"
+              className="mb-8 text-[#53A6D8]"
+            >
+              <path
+                d="M2 10C10 2 18 14 26 6C34 -2 42 14 50 6C58 -2 66 14 74 6C78 2 80 6 82 8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <Link
+              href="/winter"
+              className="group inline-flex items-center gap-2 text-base font-semibold text-[#353535] border-b-2 border-[#353535] pb-1 hover:text-[#53A6D8] hover:border-[#53A6D8] transition-colors"
+            >
+              Усі деталі потоку
+              <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="py-7 border-b border-[#BDE5FF] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span className="text-sm font-bold text-[#53A6D8] tabular-nums sm:w-36 shrink-0">12.01.2027</span>
+              <div className="sm:flex-1">
+                <h3 className="text-xl font-bold text-[#353535]">Старт набору викладачів</h3>
+                <p className="text-sm font-medium text-[#353535]/70 mt-1">
+                  Реєстрація на платформі та предметне тестування з 12 шкільних напрямків.
+                </p>
+              </div>
+            </div>
+
+            <div className="py-7 border-b border-[#BDE5FF] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span className="text-sm font-bold text-[#53A6D8] tabular-nums sm:w-36 shrink-0">15.01.2027</span>
+              <div className="sm:flex-1">
+                <h3 className="text-xl font-bold text-[#353535]">Старт набору учнів</h3>
+                <p className="text-sm font-medium text-[#353535]/70 mt-1">
+                  Подання анкет і поступове формування пар «учень — викладач».
+                </p>
+              </div>
+            </div>
+
+            <div className="py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span className="text-sm font-bold text-[#53A6D8] tabular-nums sm:w-36 shrink-0">20.01.2027</span>
+              <div className="sm:flex-1">
+                <h3 className="text-xl font-bold text-[#353535]">Офіційний старт потоку</h3>
+                <p className="text-sm font-medium text-[#353535]/70 mt-1">
+                  Початок регулярних безкоштовних занять до 30 березня 2027 року.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -107,7 +190,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────────────────── НАПРЯМКИ ───────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-20 space-y-12 relative z-10">
+      <section className="max-w-7xl mx-auto px-6 py-20 space-y-12 relative z-10 border-t border-[#BDE5FF]/40">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#53A6D8]">Напрямки</span>
