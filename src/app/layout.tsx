@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   description: "Волонтерська освітня ініціатива PLEKAYOU",
   icons: {
     icon: [
-      { url: "/logo.png?v=2", type: "image/png" },
+      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
     ],
-    shortcut: "/logo.png?v=2",
-    apple: "/logo.png?v=2",
+    shortcut: "/favicon.svg?v=3",
+    apple: "/favicon.svg?v=3",
   },
 };
 
