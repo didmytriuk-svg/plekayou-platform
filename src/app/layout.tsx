@@ -6,6 +6,13 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "PLEKAYOU",
   description: "Волонтерська освітня ініціатива PLEKAYOU",
+  icons: {
+    icon: [
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg?v=2",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

@@ -20,60 +20,76 @@ export default function TeacherLoginPage() {
     setLoading(true)
     setError(null)
 
+    const cleanEmail = email.trim().toLowerCase()
+
     try {
-      // 1. Пряма перевірка в базі даних (чи існує викладач із таким email та temp_password)
+      // 1. Пряма перевірка в базі даних
       const { data: teacher, error: dbError } = await supabase
         .from('volunteer_applications')
         .select('*')
-        .eq('email', email.trim().toLowerCase())
+        .eq('email', cleanEmail)
         .single()
 
       if (dbError || !teacher) {
-        setError('Користувача з такою електронною поштою не знайдено.')
-        setLoading(false)
+        console.error('DB Error:', dbError)
+        setError(
+          dbError
+            ? `Помилка бази: ${dbError.message}`
+            : 'Користувача з такою електронною поштою не знайдено.'
+        )
         return
       }
 
-      // Перевіряємо статус
+      // 2. Перевіряємо статус
       if (teacher.status !== 'active_cabinet') {
         setError('Ваш кабінет ще не активовано координатором.')
-        setLoading(false)
         return
       }
 
-      // Перевіряємо збіг пароля (що зберігається в temp_password)
+      // 3. Перевіряємо збіг пароля
       if (teacher.temp_password !== password) {
         setError('Невірний пароль доступу.')
-        setLoading(false)
         return
       }
 
-      // 2. Викликаємо стандартну авторизацію Supabase Auth
+      // 4. Авторизація Supabase Auth
       const { error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
+        email: cleanEmail,
         password,
       })
 
       if (authError) {
-        // Якщо Supabase Auth з якимось нюансом повернув помилку, але пароль в базі ідеально збігся,
-        // робимо примусову реєстрацію/оновлення сесії в Auth для цього користувача прямо зараз
-        await supabase.auth.signUp({
-          email: email.trim().toLowerCase(),
+        console.warn('Auth signIn error, trying signUp:', authError.message)
+        const { error: signUpError } = await supabase.auth.signUp({
+          email: cleanEmail,
           password,
         })
 
-        await supabase.auth.signInWithPassword({
-          email: email.trim().toLowerCase(),
+        if (signUpError && !signUpError.message.toLowerCase().includes('already registered')) {
+          console.error('Auth signUp error:', signUpError)
+          setError(`Помилка авторизації: ${signUpError.message}`)
+          return
+        }
+
+        const { error: retryError } = await supabase.auth.signInWithPassword({
+          email: cleanEmail,
           password,
         })
+
+        if (retryError) {
+          console.error('Auth retry error:', retryError)
+          setError(`Не вдалося увійти в сесію: ${retryError.message}`)
+          return
+        }
       }
 
-      // Успішний вхід — зберігаємо маркер в сесійне сховище для надійності та пустимо в дашборд
+      // 5. Успішний вхід
       localStorage.setItem('plekayou_teacher_email', teacher.email)
-      router.push('/teacher/dashboard')
-      router.refresh()
+      window.location.href = '/teacher/dashboard'
     } catch (err: any) {
-      setError('Сталася системна помилка. Спробуйте пізніше.')
+      console.error('Unexpected login error:', err)
+      setError(`Сталася системна помилка: ${err?.message || 'невідома помилка'}`)
+    } finally {
       setLoading(false)
     }
   }
@@ -137,7 +153,7 @@ export default function TeacherLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-2xl text-xs font-bold text-white bg-[#53A6D8] hover:bg-[#3f8dbe] transition-all shadow-[0_10px_25px_rgba(83,166,216,0.3)] flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl text-xs font-bold text-white bg-[#53A6D8] hover:bg-[#3f8dbe] transition-all shadow-[0_10px_25px_rgba(83,166,216,0.3)] flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {loading ? 'Вхід у систему...' : 'Увійти в кабінет'} <ArrowRight className="w-4 h-4" />
           </button>
