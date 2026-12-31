@@ -1,72 +1,73 @@
 import Link from 'next/link'
-import {
-  Snowflake,
-  Calendar,
-  BookOpen,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-  Clock,
-  ClipboardCheck,
-  MessageSquare,
-} from 'lucide-react'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 
 export const metadata = {
   title: 'Потік зима — весна 2027 | PLEKAYOU',
   description:
-    'Офіційна сторінка потоку зима — весна 2027 від PLEKAYOU: ключові дати набору (12.01–30.03.2027), предмети, критерії відбору викладачів та реєстрація.',
+    'Безкоштовна освітня підтримка для учнів та волонтерська спільнота для викладачів PLEKAYOU. Старт потоку — 20 січня 2027 року.',
 }
 
 const timeline = [
   {
-    date: '10.01.2027',
-    title: 'Готовність матеріалів та платформи',
-    description: 'Завершення підготовки тестів, гайдлайнів і перевірка реєстрації.',
+    date: '10.01',
+    year: '2027',
+    title: 'Готовність платформи',
+    desc: 'Фіналізуємо тести, гайдлайни та перевіряємо реєстрацію.',
   },
   {
-    date: '12.01.2027',
-    title: 'Старт набору викладачів',
-    description: 'Відкриття реєстрації на платформі та проходження предметного тесту.',
+    date: '12.01',
+    year: '2027',
+    title: 'Набір викладачів',
+    desc: 'Реєстрація на платформі та предметне тестування.',
   },
   {
-    date: '15.01.2027',
-    title: 'Старт набору учнів',
-    description: 'Реєстрація школярів та поступове формування пар «учень — викладач».',
+    date: '15.01',
+    year: '2027',
+    title: 'Набір учнів',
+    desc: 'Подання анкет і поступове формування пар.',
   },
   {
-    date: '20.01.2027',
-    title: 'Офіційний старт потоку',
-    description: 'Початок регулярних занять у сформованих тандемах.',
+    date: '20.01',
+    year: '2027',
+    title: 'Старт потоку',
+    desc: 'Перші регулярні заняття у сформованих тандемах.',
+    highlight: true,
   },
   {
-    date: '30.03.2027',
-    title: 'Завершення потоку',
-    description: 'Підбиття підсумків сезону зима — весна 2027.',
+    date: '30.03',
+    year: '2027',
+    title: 'Фінал сезону',
+    desc: 'Підбиваємо підсумки зими та весни 2027.',
   },
 ]
 
 const subjects = [
   'Алгебра',
   'Геометрія',
-  'Історія України',
-  'Всесвітня історія',
+  'Фізика',
+  'Хімія',
+  'Біологія',
   'Українська мова',
   'Українська література',
   'Зарубіжна література',
-  'Хімія',
-  'Біологія',
-  'Фізика',
+  'Історія України',
+  'Всесвітня історія',
   'Англійська мова',
   'Німецька мова',
 ]
 
-const teacherCriteria = [
-  'Пройти реєстрацію на платформі та повністю заповнити заявку.',
-  'Скласти тест із вибраного предмета на платформі.',
-  'Мати достатньо часу та мотивації для регулярного репетиторства.',
-  'Розділяти цінності спільноти PLEKAYOU.',
-  'Володіти українською мовою.',
+const criteria = [
+  'Повна реєстрація та заповнена заявка на платформі',
+  'Складений тест із вибраного предмета',
+  'Достатньо часу та мотивації для регулярного репетиторства',
+  'Спільні цінності зі спільнотою PLEKAYOU',
+  'Вільне володіння українською мовою',
+]
+
+const interviewCases = [
+  'Результат тесту на межі прохідного балу',
+  'Неповні або суперечливі дані в анкеті',
+  'Потрібно уточнити мотивацію, час або цінності',
 ]
 
 export default function WinterStreamPage() {
@@ -74,198 +75,208 @@ export default function WinterStreamPage() {
     <div className="font-sans text-[#353535] bg-[#FFFFFF] relative overflow-hidden min-h-screen">
       <InteractiveBackground />
 
-      <div className="max-w-5xl mx-auto px-6 py-16 md:py-24 relative z-10 space-y-20">
-        {/* Hero */}
-        <section className="text-center space-y-6 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BDE5FF]/35 text-[#53A6D8] text-xs font-bold uppercase tracking-wider">
-            <Snowflake className="w-4 h-4" />
-            <span>20 січня — 30 березня 2027</span>
+      {/* ───────────────────────── 1. HERO (АКЦЕНТНА ТИПОГРАФІКА) ───────────────────────── */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-20">
+        <div className="flex flex-col gap-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#BDE5FF] pb-6 text-[11px] font-bold uppercase tracking-[0.22em]">
+            <span className="text-[#53A6D8]">Сезонний набір · PLEKAYOU</span>
+            <span className="text-[#353535]/60">20 січня — 30 березня 2027</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-            Потік зима — весна <span className="text-[#53A6D8]">2027</span>
+          <h1 className="text-5xl sm:text-7xl lg:text-[6.5rem] font-bold tracking-tight leading-[0.95] text-[#353535]">
+            Зима <span className="text-[#53A6D8] font-normal italic">—</span> весна{' '}
+            <br className="hidden sm:block" />
+            <span className="text-[#53A6D8] underline decoration-[#BDE5FF] decoration-wavy decoration-4 underline-offset-8">
+              2027
+            </span>
           </h1>
 
-          <p className="text-sm md:text-base text-[#353535]/75 leading-relaxed whitespace-pre-line">
-            Безкоштовна освітня підтримка для учнів та волонтерська спільнота для викладачів PLEKAYOU.
-            Обирай напрямок, реєструйся на платформі та долучайся до нового сезону.
-          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pt-4">
+            <p className="lg:col-span-6 text-lg md:text-xl font-medium text-[#353535]/75 leading-relaxed">
+              Безкоштовна освітня підтримка для школярів та простір для молоді, яка хоче ділитися знаннями. Навчання у своєму темпі — без тиску, зайвої формальності та барʼєрів.
+            </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              href="/student"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-xs font-bold text-white bg-[#53A6D8] hover:bg-[#3f8dbe] transition-all shadow-[0_10px_25px_rgba(83,166,216,0.3)] inline-flex items-center justify-center gap-2"
-            >
-              Стати учнем (з 15.01) <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/volunteer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-xs font-bold text-[#353535] bg-white border border-[#BDE5FF] hover:border-[#53A6D8] hover:text-[#53A6D8] transition-all inline-flex items-center justify-center gap-2"
-            >
-              Стати викладачем (з 12.01)
-            </Link>
-          </div>
-        </section>
-
-        {/* Коротко про ключові параметри */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-6 rounded-[2rem] bg-[#F8FBFF] border border-[#BDE5FF]/80 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#BDE5FF]/40 text-[#53A6D8] flex items-center justify-center shrink-0">
-              <Calendar className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#353535]/60">
-                Тривалість потоку
-              </p>
-              <p className="text-sm font-bold mt-1">20.01.2027 — 30.03.2027</p>
+            <div className="lg:col-span-6 flex flex-wrap lg:justify-end gap-4">
+              <Link
+                href="/join/student"
+                className="px-8 py-4 rounded-full bg-[#353535] text-white text-xs font-bold tracking-wide hover:bg-[#53A6D8] transition-colors"
+              >
+                Стати учнем (з 15.01) ↗
+              </Link>
+              <Link
+                href="/join/volunteer"
+                className="px-8 py-4 rounded-full border border-[#353535] text-[#353535] text-xs font-bold tracking-wide hover:border-[#53A6D8] hover:text-[#53A6D8] transition-colors"
+              >
+                Стати викладачем (з 12.01)
+              </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="p-6 rounded-[2rem] bg-[#F8FBFF] border border-[#BDE5FF]/80 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#BDE5FF]/40 text-[#53A6D8] flex items-center justify-center shrink-0">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#353535]/60">
-                Напрямки
-              </p>
-              <p className="text-sm font-bold mt-1">12 шкільних предметів</p>
-            </div>
-          </div>
-
-          <div className="p-6 rounded-[2rem] bg-[#F8FBFF] border border-[#BDE5FF]/80 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#BDE5FF]/40 text-[#53A6D8] flex items-center justify-center shrink-0">
-              <ClipboardCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#353535]/60">
-                Відбір викладачів
-              </p>
-              <p className="text-sm font-bold mt-1">Анкета + тест на платформі</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Ключові дати */}
-        <section className="space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              Ключові дати
+      {/* ───────────────────────── 2. ГОРИЗОНТАЛЬНИЙ ТАЙМІНГ ───────────────────────── */}
+      <section className="relative z-10 border-y border-[#BDE5FF] bg-[#F8FBFF]/70 py-20">
+        <div className="max-w-7xl mx-auto px-6 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+              Ритм потоку
             </h2>
-            <p className="text-xs md:text-sm text-[#353535]/70">
-              Таймінг підготовки, набору та проведення потоку зима — весна 2027.
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#53A6D8]">
+              5 ключових дат
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
             {timeline.map((item) => (
               <div
                 key={item.date}
-                className="p-6 rounded-[2rem] bg-white border border-[#BDE5FF] shadow-[0_10px_25px_rgba(83,166,216,0.06)] flex flex-col justify-between space-y-3"
+                className={`relative pt-6 border-t-2 ${
+                  item.highlight ? 'border-[#53A6D8]' : 'border-[#BDE5FF]'
+                } space-y-3`}
               >
-                <span className="inline-block w-fit px-3 py-1 rounded-full bg-[#BDE5FF]/35 text-[#53A6D8] text-xs font-bold">
-                  {item.date}
-                </span>
-                <div className="space-y-1.5">
-                  <h3 className="font-bold text-sm leading-snug">{item.title}</h3>
-                  <p className="text-xs text-[#353535]/70 leading-relaxed">
-                    {item.description}
-                  </p>
+                <div className="flex items-baseline gap-2">
+                  <span
+                    className={`text-4xl font-bold tabular-nums tracking-tight ${
+                      item.highlight ? 'text-[#53A6D8]' : 'text-[#353535]'
+                    }`}
+                  >
+                    {item.date}
+                  </span>
+                  <span className="text-xs font-semibold text-[#353535]/40">
+                    {item.year}
+                  </span>
                 </div>
+                <h3 className="text-base font-bold text-[#353535]">
+                  {item.title}
+                </h3>
+                <p className="text-xs font-medium text-[#353535]/65 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Предмети потоку */}
-        <section className="p-8 md:p-12 rounded-[3rem] bg-[#F8FBFF] border border-[#BDE5FF] space-y-6">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-              Предмети потоку
+      {/* ───────────────────────── 3. ПРЕДМЕТИ (ВИРАЗНИЙ ТИПОГРАФІЧНИЙ БЛОК) ───────────────────────── */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#53A6D8]">
+              Напрямки навчання
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              12 предметів, у яких <br className="hidden sm:block" />
+              ми поруч
             </h2>
-            <p className="text-xs md:text-sm text-[#353535]/70">
-              Напрямки, за якими можна навчатися або викладати у сезоні зима — весна 2027.
-            </p>
           </div>
+          <p className="text-sm font-medium text-[#353535]/65 max-w-xs leading-relaxed">
+            Обирай один або кілька напрямків для навчання чи викладання у новому сезоні.
+          </p>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {subjects.map((subject) => (
-              <span
-                key={subject}
-                className="px-5 py-2.5 rounded-full bg-white border border-[#BDE5FF] text-xs md:text-sm font-medium text-[#353535] shadow-sm"
-              >
-                {subject}
+        <div className="flex flex-wrap gap-x-8 gap-y-5 pt-4">
+          {subjects.map((subject, idx) => (
+            <span
+              key={subject}
+              className="group inline-flex items-baseline gap-2.5 text-2xl sm:text-3xl md:text-4xl font-bold text-[#353535] hover:text-[#53A6D8] transition-colors cursor-default"
+            >
+              <sup className="text-[11px] font-bold text-[#53A6D8] tabular-nums">
+                {String(idx + 1).padStart(2, '0')}
+              </sup>
+              <span>{subject}</span>
+              {idx !== subjects.length - 1 && (
+                <span className="text-[#BDE5FF] font-normal ml-3 select-none">/</span>
+              )}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────────────────────── 4. ВІДБІР ВИКЛАДАЧІВ (КОНТРАСТНИЙ РОЗВОРОТ) ───────────────────────── */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[2.5rem] overflow-hidden border border-[#BDE5FF]">
+          {/* Ліва контрастна колонка */}
+          <div className="lg:col-span-6 bg-[#53A6D8] text-white p-10 md:p-14 flex flex-col justify-between gap-10">
+            <div className="space-y-4">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/80">
+                Для майбутніх викладачів
               </span>
-            ))}
-          </div>
-        </section>
-
-        {/* Як проходить відбір викладачів */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-8 md:p-10 rounded-[2.5rem] bg-white border border-[#BDE5FF] shadow-[0_12px_30px_rgba(83,166,216,0.08)] space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#BDE5FF]/35 text-[#53A6D8] flex items-center justify-center">
-              <CheckCircle2 className="w-6 h-6" />
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight">
+                Кого ми шукаємо в команду
+              </h2>
             </div>
-            <h3 className="font-bold text-xl">Критерії відбору викладачів</h3>
-            <ul className="space-y-3">
-              {teacherCriteria.map((criterion) => (
-                <li key={criterion} className="flex items-start gap-2.5 text-xs md:text-sm text-[#353535]/80">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#53A6D8] mt-2 shrink-0" />
-                  <span>{criterion}</span>
+
+            <ul className="space-y-4">
+              {criteria.map((item, idx) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-4 text-sm md:text-base font-medium text-white/95 border-b border-white/20 pb-4 last:border-b-0 last:pb-0"
+                >
+                  <span className="text-xs font-bold text-white/70 tabular-nums mt-1">
+                    0{idx + 1}
+                  </span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-8 md:p-10 rounded-[2.5rem] bg-white border border-[#BDE5FF] shadow-[0_12px_30px_rgba(83,166,216,0.08)] space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#BDE5FF]/35 text-[#53A6D8] flex items-center justify-center">
-              <MessageSquare className="w-6 h-6" />
+          {/* Права світла колонка */}
+          <div className="lg:col-span-6 bg-[#FFFFFF] p-10 md:p-14 flex flex-col justify-between gap-10">
+            <div className="space-y-4">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#53A6D8]">
+                Без зайвих дзвінків
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight text-[#353535]">
+                Коли проводимо співбесіду
+              </h2>
+              <p className="text-sm md:text-base font-medium text-[#353535]/70 leading-relaxed">
+                Співбесіда не є обовʼязковою для всіх — вона призначається лише тоді, коли потрібно краще познайомитися з кандидатом(-кою):
+              </p>
             </div>
-            <h3 className="font-bold text-xl">Коли проводиться співбесіда</h3>
-            <p className="text-xs md:text-sm text-[#353535]/75 leading-relaxed">
-              Співбесіда не є обовʼязковою для всіх — вона призначається лише в окремих випадках, щоб краще познайомитися з кандидатом(-кою):
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2.5 text-xs md:text-sm text-[#353535]/80">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#53A6D8] mt-2 shrink-0" />
-                <span>Результат тесту на межі прохідного балу.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs md:text-sm text-[#353535]/80">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#53A6D8] mt-2 shrink-0" />
-                <span>Неповні або суперечливі дані в заявці.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs md:text-sm text-[#353535]/80">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#53A6D8] mt-2 shrink-0" />
-                <span>Є сумніви щодо мотивації, вільного часу або цінностей.</span>
-              </li>
+
+            <ul className="space-y-4">
+              {interviewCases.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm md:text-base font-medium text-[#353535]/80 border-b border-[#BDE5FF] pb-4 last:border-b-0 last:pb-0"
+                >
+                  <span className="text-[#53A6D8] font-bold">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* CTA */}
-        <section className="p-10 md:p-14 rounded-[3rem] bg-white border border-[#BDE5FF] shadow-[0_20px_50px_rgba(83,166,216,0.1)] text-center space-y-5">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-            Долучайся до потоку зима — весна 2027
+      {/* ───────────────────────── 5. ФІНАЛЬНИЙ ПЕРЕХІД ───────────────────────── */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 pb-28 pt-8 flex flex-col md:flex-row md:items-end justify-between gap-10 border-t border-[#BDE5FF]">
+        <div className="space-y-3">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+            Зустрінемося взимку.
           </h2>
-          <p className="text-xs md:text-sm text-[#353535]/70 max-w-lg mx-auto leading-relaxed">
-            Реєстрація викладачів (анкета + тест) відкривається 12 січня, а реєстрація учнів — 15 січня 2027 року.
+          <p className="text-sm md:text-base font-medium text-[#353535]/65">
+            Реєстрація викладачів — з 12 січня, учнів — з 15 січня 2027 року.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              href="/student"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-xs font-bold text-white bg-[#53A6D8] hover:bg-[#3f8dbe] transition-all inline-flex items-center justify-center gap-2"
-            >
-              Зареєструватися як учень <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/volunteer"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-xs font-bold text-[#53A6D8] bg-[#F8FBFF] border border-[#BDE5FF] hover:border-[#53A6D8] transition-all inline-flex items-center justify-center gap-2"
-            >
-              Подати заявку викладача
-            </Link>
-          </div>
-        </section>
-      </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-6">
+          <Link
+            href="/"
+            className="text-sm font-semibold text-[#353535]/60 hover:text-[#53A6D8] transition-colors"
+          >
+            ← На головну
+          </Link>
+          <Link
+            href="/join/student"
+            className="text-base font-bold text-[#353535] border-b-2 border-[#353535] pb-1 hover:text-[#53A6D8] hover:border-[#53A6D8] transition-colors"
+          >
+            Подати заявку ↗
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }
