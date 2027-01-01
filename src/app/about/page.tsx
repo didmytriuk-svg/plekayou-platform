@@ -17,7 +17,7 @@ const founders: Person[] = [
     name: 'Діана Дмитрюк',
     role: 'Керівниця та співзасновниця Plekayou',
     quote:
-      '«Для мене Plekayou — це про рівний шанс для кожної дитини. Якісна освіта не має залежати від обставин чи фінансових можливостей родини. Водночас це простір, де ти завжди будеш "своїм": безпечне місце, де можна вчитися, ставити будь-які питання і зростати поруч із тими, хто в тебе вірить.»',
+      '«Плекати — означає з любов\'ю вирощувати. А «PLEKAYOU» — з любов\'ю вкладатися у справу, яка формує тебе самого.\n\nДля мене це про вплив на освіту й насамперед про спільноту: людей, які вірять в Україну та готові ділитися часом і ресурсами заради інших. Це так само і про свій внутрішній вогник, адже ми намагаємось створювати події, які допомагають залишатися стійкими у ці буремні часи.»',
     image: '/images/diana.jpg',
   },
   {
@@ -56,6 +56,14 @@ const team: Person[] = [
     image: '/images/mariia-luchenko.jpg',
     instagram: 'https://www.instagram.com/luchmariiia/',
   },
+  {
+    name: 'Євгеній Карпенко',
+    role: 'Дизайнер',
+    quote:
+      '«Plekayou — це можливість. Можливість стати краще, можливість розвиватися та знайти приятелів та можливість бути собою:)»',
+    image: '/images/yevhenii.jpg',
+    instagram: 'https://www.instagram.com/imponomasss/',
+  },
 ]
 
 function PersonRow({
@@ -87,7 +95,7 @@ function PersonRow({
           {person.role}
         </p>
         {person.quote && (
-          <p className="text-sm md:text-base font-medium text-[#353535]/75 leading-relaxed">
+          <p className="text-sm md:text-base font-medium text-[#353535]/75 leading-relaxed whitespace-pre-line">
             {person.quote}
           </p>
         )}
